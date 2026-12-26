@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="GetCateo logo">
+  <defs>
+    <linearGradient id="gc-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#0d111a" stroke="url(#gc-grad)" stroke-width="2.5" />
+  <path d="M38.5 22.5A12.5 12.5 0 1 0 42 36.5H32.5V31.5H47V34A17 17 0 1 1 42.2 18.8L38.5 22.5Z" fill="url(#gc-grad)" />
+  <circle cx="44" cy="21" r="3.2" fill="#34d399" />
+</svg>
