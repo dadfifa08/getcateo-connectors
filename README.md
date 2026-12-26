@@ -64,3 +64,7 @@ Use non-sensitive service details only. Omit exact addresses, names, phone numbe
 **En español** · El borrador es privado y no vinculante. Evita datos personales, direcciones exactas y documentos confidenciales. El conector no contacta a proveedores ni procesa pagos. Revisa los requisitos técnicos con un profesional.
 
 [Get help](https://getcateo.com/support) · [Privacy policy](https://getcateo.com/privacy) · [Terms of use](https://docs.getcateo.com/terms)
+
+## License scope
+
+The [MIT License](LICENSE) covers the public connector configuration and manifests, skill, documentation and publication workflow in this repository only. Tira Palos LLC retains the GetCateo name, trademarks, logos and other brand assets. No rights to those assets, hosted services, private backend software or user data are granted by this license.
