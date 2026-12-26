@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "getcateo": {
+      "type": "remote",
+      "url": "https://connect.getcateo.com/mcp",
+      "enabled": true
+    }
+  }
+}

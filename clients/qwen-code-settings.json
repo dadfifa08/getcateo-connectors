@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "getcateo": {
+      "httpUrl": "https://connect.getcateo.com/mcp"
+    }
+  }
+}

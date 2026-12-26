@@ -56,6 +56,21 @@ For manual configuration, merge the relevant entry into your client's existing c
 | ZCode | [zcode-mcp.json](clients/zcode-mcp.json) |
 | Continue | [continue-mcp.yaml](clients/continue-mcp.yaml) |
 | OpenCode v2 | [opencode.json](clients/opencode.json) |
+| Qwen Code | [qwen-code-settings.json](clients/qwen-code-settings.json) |
+| Kimi Code | [kimi-code-mcp.json](clients/kimi-code-mcp.json) |
+| Warp | [warp-mcp.json](clients/warp-mcp.json) |
+| Kilo Code | [kilo.json](clients/kilo.json) |
+| Factory Droid | [factory-mcp.json](clients/factory-mcp.json) |
+| OpenHands SDK | [openhands-sdk.json](clients/openhands-sdk.json) |
+| Goose | [goose-config.yaml](clients/goose-config.yaml) |
+
+## More ways to connect
+
+- Search the [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=getcateo) for `io.github.dadfifa08/getcateo`. Verify the server URL above.
+- In Qwen Code, merge the entry under `mcpServers` in settings. In Kimi Code, use `mcp.json`. In Warp, use the JSON import option. Kilo uses a top-level `mcp` entry in its own configuration.
+- In Factory Droid, use the configuration above or run `droid mcp add getcateo https://connect.getcateo.com/mcp --type http` and check with `droid mcp list`.
+- In OpenHands, use the JSON object as the SDK's `mcp_config`. In Agent Canvas, select SHTTP and no authentication. In Goose, merge the extension entry in your existing YAML configuration.
+- For other remote MCP clients with an add-server dialog, choose Streamable HTTP and no sign-in. If the client requires credentials, leave the connection disabled. Never add personal tokens or an admin key.
 
 ## Privacy and limits
 

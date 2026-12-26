@@ -1,0 +1,6 @@
+extensions:
+  getcateo:
+    name: GetCateo
+    type: streamable_http
+    uri: https://connect.getcateo.com/mcp
+    enabled: true
