@@ -1,0 +1,56 @@
+name: Publish GetCateo to the Official MCP Registry
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: getcateo-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  register:
+    if: github.repository == 'dadfifa08/getcateo-connectors' && github.ref == 'refs/heads/main' && github.actor == 'dadfifa08' && github.triggering_actor == 'dadfifa08'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.42
+    steps:
+      - name: Validate the reviewed public server metadata
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 2 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
+          echo 'a75620641e005db9383ebb4c78fb6050fa09ba1e459b76018e1faf0e69363eae  server.json' | sha256sum --check
+          jq -e '.name == "io.github.dadfifa08/getcateo" and .version == "1.0.3" and .remotes == [{"type":"streamable-http","url":"https://connect.getcateo.com/mcp"}]' server.json
+      - name: Check public tools and a fictional draft
+        run: |
+          set -euo pipefail
+          mcp() {
+            curl --fail --silent --show-error --max-time 30 -H 'Accept: application/json, text/event-stream' -H 'Content-Type: application/json' --data-binary "$1" 'https://connect.getcateo.com/mcp'
+          }
+          mcp '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"getcateo-review","version":"1.0.3"}}}' | jq -e '.result.serverInfo.name == "getcateo"'
+          mcp '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+          mcp '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | jq -e '(.result.tools | map(.name) | sort) == ["brief_draft_service_request","brief_get_schema","gateway_get_service_taxonomy"] and all(.result.tools[]; .annotations.readOnlyHint == true and .annotations.destructiveHint == false and .annotations.openWorldHint == false)'
+          mcp '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"brief_draft_service_request","arguments":{"query":"Fictional CNC milling request","category":"manufacturing_fabrication","lang":"es"}}}' | jq -e '.result.structuredContent | .status == "clarifications_needed" and .real_orders_or_outreach_sent == 0'
+      - name: Install the signature verifier
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify the official publisher binary
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          for file in "$archive" "$archive.sigstore.json"; do
+            curl --fail --location --silent --show-error --retry 2 --output "$file" "$base_url/$file"
+          done
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Register only the public connector
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
