@@ -1,0 +1,4 @@
+[[mcp_servers]]
+name = "getcateo"
+transport = "streamable-http"
+url = "https://connect.getcateo.com/mcp"

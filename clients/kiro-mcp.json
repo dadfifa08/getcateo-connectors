@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "getcateo": {
+      "url": "https://connect.getcateo.com/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

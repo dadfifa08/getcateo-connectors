@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "getcateo": {
+      "type": "http",
+      "url": "https://connect.getcateo.com/mcp",
+      "tools": [
+        "gateway_get_service_taxonomy",
+        "brief_get_schema",
+        "brief_draft_service_request"
+      ]
+    }
+  }
+}

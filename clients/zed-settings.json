@@ -1,0 +1,7 @@
+{
+  "context_servers": {
+    "getcateo": {
+      "url": "https://connect.getcateo.com/mcp"
+    }
+  }
+}

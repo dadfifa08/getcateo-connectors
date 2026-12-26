@@ -1,0 +1,23 @@
+{
+  "name": "getcateo",
+  "version": "1.0.3",
+  "description": "Check service requirements and draft private, nonbinding service requests in English or Spanish.",
+  "author": {
+    "name": "Tira Palos LLC",
+    "url": "https://connect.getcateo.com"
+  },
+  "homepage": "https://connect.getcateo.com",
+  "keywords": [
+    "service-requests",
+    "rfq",
+    "bilingual",
+    "automotive",
+    "manufacturing",
+    "calibration"
+  ],
+  "displayName": "GetCateo",
+  "repository": "https://github.com/dadfifa08/getcateo-connectors",
+  "logo": "assets/getcateo.svg",
+  "mcpServers": "./clients/cursor-mcp.json",
+  "skills": "./skills/"
+}

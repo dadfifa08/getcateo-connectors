@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "getcateo": {
+      "type": "http",
+      "url": "https://connect.getcateo.com/mcp"
+    }
+  }
+}

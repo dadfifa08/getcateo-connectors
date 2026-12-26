@@ -1,0 +1,10 @@
+{
+  "name": "getcateo",
+  "version": "1.0.3",
+  "description": "Check service requirements and draft private, nonbinding service requests in English or Spanish.",
+  "mcpServers": {
+    "getcateo": {
+      "httpUrl": "https://connect.getcateo.com/mcp"
+    }
+  }
+}

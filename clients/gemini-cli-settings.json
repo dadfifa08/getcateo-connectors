@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "getcateo": {
+      "httpUrl": "https://connect.getcateo.com/mcp",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    }
+  }
+}

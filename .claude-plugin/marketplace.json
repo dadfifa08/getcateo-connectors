@@ -1,0 +1,14 @@
+{
+  "name": "getcateo-connectors",
+  "owner": {
+    "name": "Tira Palos LLC"
+  },
+  "plugins": [
+    {
+      "name": "getcateo",
+      "source": "./",
+      "description": "Check service requirements and draft private, nonbinding service requests in English or Spanish.",
+      "version": "1.0.3"
+    }
+  ]
+}

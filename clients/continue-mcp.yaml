@@ -1,0 +1,7 @@
+name: GetCateo
+version: 1.0.3
+schema: v1
+mcpServers:
+  - name: getcateo
+    type: streamable-http
+    url: https://connect.getcateo.com/mcp
