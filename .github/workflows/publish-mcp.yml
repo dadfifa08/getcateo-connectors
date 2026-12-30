@@ -23,15 +23,15 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --retry 2 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
-          echo 'a75620641e005db9383ebb4c78fb6050fa09ba1e459b76018e1faf0e69363eae  server.json' | sha256sum --check
-          jq -e '.name == "io.github.dadfifa08/getcateo" and .version == "1.0.3" and .remotes == [{"type":"streamable-http","url":"https://connect.getcateo.com/mcp"}]' server.json
+          echo '37f51c653023aa96a980f878848f0fa4eeb6f19407ca3c4d05eeaa82b7152c92  server.json' | sha256sum --check
+          jq -e '.name == "io.github.dadfifa08/getcateo" and .version == "1.0.4" and .remotes == [{"type":"streamable-http","url":"https://connect.getcateo.com/mcp"}]' server.json
       - name: Check public tools and a fictional draft
         run: |
           set -euo pipefail
           mcp() {
             curl --fail --silent --show-error --max-time 30 -H 'Accept: application/json, text/event-stream' -H 'Content-Type: application/json' --data-binary "$1" 'https://connect.getcateo.com/mcp'
           }
-          mcp '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"getcateo-review","version":"1.0.3"}}}' | jq -e '.result.serverInfo.name == "getcateo"'
+          mcp '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"getcateo-review","version":"1.0.4"}}}' | jq -e '.result.serverInfo.name == "getcateo"'
           mcp '{"jsonrpc":"2.0","method":"notifications/initialized"}'
           mcp '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | jq -e '(.result.tools | map(.name) | sort) == ["brief_draft_service_request","brief_get_schema","gateway_get_service_taxonomy"] and all(.result.tools[]; .annotations.readOnlyHint == true and .annotations.destructiveHint == false and .annotations.openWorldHint == false)'
           mcp '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"brief_draft_service_request","arguments":{"query":"Fictional CNC milling request","category":"manufacturing_fabrication","lang":"es"}}}' | jq -e '.result.structuredContent | .status == "clarifications_needed" and .real_orders_or_outreach_sent == 0'

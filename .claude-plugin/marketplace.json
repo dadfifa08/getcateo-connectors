@@ -7,8 +7,8 @@
     {
       "name": "getcateo",
       "source": "./",
-      "description": "Check service requirements and draft private, nonbinding service requests in English or Spanish.",
-      "version": "1.0.3"
+      "description": "Draft private service requests in English or Spanish. Check missing details and review changes.",
+      "version": "1.0.4"
     }
   ]
 }

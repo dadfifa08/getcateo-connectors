@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.dadfifa08/getcateo",
   "title": "GetCateo",
-  "description": "Check service requirements and draft private, nonbinding service requests in English or Spanish.",
+  "description": "Draft private service requests in English or Spanish. Check missing details and review changes.",
   "websiteUrl": "https://connect.getcateo.com",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "repository": {
     "url": "https://github.com/dadfifa08/getcateo-connectors",
     "source": "github"

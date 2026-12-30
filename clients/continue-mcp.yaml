@@ -1,5 +1,5 @@
 name: GetCateo
-version: 1.0.3
+version: 1.0.4
 schema: v1
 mcpServers:
   - name: getcateo

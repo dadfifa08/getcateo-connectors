@@ -1,0 +1,16 @@
+{
+  "query": "Fictional weekly pool cleaning only, no repairs.",
+  "category": "home_property_services",
+  "lang": "bilingual",
+  "fields": {
+    "trade": "pool_spa",
+    "requested_outcome": "Clean pool weekly, exclude repair work",
+    "city": "Dallas",
+    "country": "US",
+    "property_type": "residential",
+    "timing_window": "weekly",
+    "subcategory": "pool_cleaning_recurring",
+    "service_zip": "75201",
+    "urgency": "routine"
+  }
+}

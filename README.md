@@ -22,6 +22,18 @@ For a client with OpenAPI import, use the [three-operation specification](https:
 | `brief_get_schema` | Required fields, supported markets and special requirements |
 | `brief_draft_service_request` | A draft for review, questions about missing details or a safety hold |
 
+## What changed in the 1.0.4 connector package
+
+The assistant now checks trade identifiers, carries exclusions through revisions and separates a requested schedule from an appointment. Logistics remains a preview. The same three public tools and endpoint work with existing configurations. The hosted service reports its own version independently of this package.
+
+### A recurring visit in two languages
+
+Try “Draft a bilingual request for weekly residential pool cleaning in Dallas, US, ZIP 75201. Routine urgency. Exclude repairs.” Then change weekly to every two weeks. The revised draft should preserve the exclusion and show the returned revision. No visit is scheduled.
+
+En español, prueba “Prepara un borrador para limpiar una piscina residencial cada semana en Dallas, EE. UU., código postal 75201. Es un servicio de rutina. Excluye las reparaciones.” Cambia la frecuencia a cada dos semanas y comprueba que el borrador conserva la exclusión.
+
+Use this [fictional request body](examples/recurring-cleaning.json) as the draft tool's arguments or with the [public API](https://connect.getcateo.com/openapi.json). For an incomplete request, ask for the missing facts. Never replace a missing urgency or a service ZIP with an estimate.
+
 ## Try a fictional example
 
 - “What information do I need for a calibration request?”
