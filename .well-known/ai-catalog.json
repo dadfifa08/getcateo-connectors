@@ -1,0 +1,28 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "io.github.dadfifa08/getcateo",
+      "type": "application/mcp-server-card+json",
+      "version": "1.0.4",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "io.github.dadfifa08/getcateo",
+        "description": "Draft private service requests in English or Spanish. Check missing details and review changes.",
+        "title": "GetCateo",
+        "repository": {
+          "url": "https://github.com/dadfifa08/getcateo-connectors",
+          "source": "github"
+        },
+        "version": "1.0.4",
+        "websiteUrl": "https://connect.getcateo.com",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://connect.getcateo.com/mcp"
+          }
+        ]
+      }
+    }
+  ]
+}
